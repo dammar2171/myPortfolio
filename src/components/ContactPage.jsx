@@ -17,7 +17,7 @@ const ContactPage = () => {
         "service_vcvw81o",
         "template_axiruab",
         formRef.current,
-        "UMqwTLLl13mOUU8IQ"
+        "UMqwTLLl13mOUU8IQ",
       )
       .then(
         (result) => {
@@ -28,7 +28,7 @@ const ContactPage = () => {
         (error) => {
           console.log(error.text);
           alert("Failed to send email. Try again later.");
-        }
+        },
       );
   };
 
@@ -70,7 +70,7 @@ const ContactPage = () => {
                 <FaPhoneSquareAlt aria-hidden="true" /> Phone
               </h4>
               <p>Sun-Fri from 9am to 6pm</p>
-              <a href="tel:+9779805752792">+977 9805752792</a>
+              <a href="tel:+9779805752792">+977 9805752792 ~/9843314950</a>
             </div>
 
             <div className="info-box surface-card">

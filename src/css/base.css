@@ -71,6 +71,7 @@ textarea:focus-visible {
 }
 
 .section-label {
+  margin-top: 10px;
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);

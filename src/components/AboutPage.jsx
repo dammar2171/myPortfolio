@@ -1,6 +1,7 @@
 import "../css/AboutPage.css";
 import { FaUser } from "react-icons/fa";
 import LoveCard from "./LoveCard";
+import PersonalHighlights from "./PersonalHighlights";
 import TechnicalSkills from "./TechnicalSkills";
 import { useState, useEffect } from "react";
 
@@ -70,13 +71,25 @@ const AboutPage = ({ active }) => {
           </div>
           <hr className="section-divider" />
           <p id="story">
-            Hi, I'm <b>Dammar Bhatt</b>, a full-stack web developer from
-            Sudurpashchim, Nepal. I started with HTML, CSS, and JavaScript and
-            now build responsive web apps with React, Next.js, Node.js, and
-            MongoDB. I'm studying at Janajyoti Multiple Campus, where I serve as
-            Secretary of <b>IICC</b> (Innovative Idea with Code Club), and one
-            of my notable projects is <b>Notepy</b>, a notes-sharing platform
-            for students.
+            Hi, I'm <b>Dammar Bhatt</b>, a passionate web developer from
+            Mahendranagar, Nepal, driven by a curiosity for technology and a
+            passion for building meaningful digital experiences. My journey
+            started with HTML, CSS, and JavaScript and has grown into exploring
+            modern frontend and backend technologies, including React, Next.js,
+            Node.js, Express.js, and MongoDB. I'm currently pursuing my studies
+            at Janajyoti Multiple Campus and serving as the{" "}
+            <b>Secretary of IICC (Innovative Idea with Code Club)</b>, where I
+            continue developing my leadership, teamwork, and technical skills.
+            <br />
+            <br />
+            I enjoy turning ideas into practical digital solutions through
+            creative problem-solving and thoughtful design. One of my notable
+            projects is <b>Notepy</b>, a notes-sharing platform designed to make
+            educational resources more accessible to students. Beyond coding,
+            I'm passionate about learning new technologies, collaborating with
+            others, and continuously improving my skills. My goal is to grow as
+            a full-stack developer and build impactful digital products that
+            make a difference.
           </p>
         </div>
         <div className="quick-fact surface-card">
@@ -100,6 +113,8 @@ const AboutPage = ({ active }) => {
           </div>
         </div>
       </div>
+
+      <PersonalHighlights />
 
       <TechnicalSkills />
 

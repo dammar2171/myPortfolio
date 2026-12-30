@@ -1,0 +1,96 @@
+.personal-highlights {
+  margin-top: var(--spacing-grid-gap);
+}
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-grid-gap);
+}
+
+.highlight-card {
+  --highlight-accent: var(--color-primary);
+  --highlight-accent-soft: var(--color-primary-soft);
+  --highlight-accent-border: var(--color-primary-border);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  height: 100%;
+  padding: var(--spacing-6);
+}
+
+.highlight-card[data-accent="secondary"] {
+  --highlight-accent: var(--color-secondary);
+  --highlight-accent-soft: var(--color-secondary-soft);
+  --highlight-accent-border: var(--color-secondary-border);
+}
+
+.highlight-card:hover {
+  border-color: var(--highlight-accent);
+  background-color: var(--color-surface-elevated);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--highlight-accent-border);
+  border-radius: var(--radius-md);
+  background-color: var(--highlight-accent-soft);
+  color: var(--color-text-muted);
+  font-size: 1.35rem;
+  transition: color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.highlight-card:hover .highlight-icon {
+  color: var(--highlight-accent);
+  border-color: var(--highlight-accent);
+}
+
+.highlight-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.highlight-title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  color: var(--color-text);
+}
+
+.highlight-subtitle {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--highlight-accent);
+}
+
+.highlight-description {
+  margin: var(--spacing-1) 0 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .highlight-card {
+    padding: var(--spacing-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-card:hover {
+    transform: none;
+  }
+}
