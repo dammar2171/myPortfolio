@@ -76,15 +76,9 @@ const AboutPage = ({ active }) => {
             using React, Next.js, TypeScript, Node.js, Express.js, and MongoDB.
             I enjoy transforming creative ideas into practical digital solutions
             by combining clean code, intuitive user interfaces, and reliable
-            backend functionality. Beyond coding, I'm passionate about exploring
-            new technologies, solving real-world problems, and continuously
-            improving my skills. I also serve as the{" "}
-            <strong>Secretary of IICC (Innovative Idea with Code Club)</strong>{" "}
-            at Janajyoti Multiple Campus, where I contribute to the tech
-            community through leadership, collaboration, and knowledge sharing.
-            I'm always eager to embrace new challenges, experiment with
-            innovative ideas, and build meaningful digital products that make a
-            difference.
+            backend functionality. I'm always eager to embrace new challenges,
+            experiment with innovative ideas, and build meaningful digital
+            products that make a difference.
           </p>
         </div>
         <div className="quick-fact surface-card">
