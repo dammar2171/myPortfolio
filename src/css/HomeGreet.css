@@ -123,6 +123,9 @@
   #home-quote {
     font-size: var(--font-size-xs);
   }
+  .home-btn-group{
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

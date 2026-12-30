@@ -72,6 +72,16 @@ const HomeGreet = ({ setActive }) => {
       <h5 id="home-quote">
         "Creativity is intelligence having fun." — Albert Einstein
       </h5>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .home-greet-page .home-btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+        }
+      `}</style>
     </section>
   );
 };
