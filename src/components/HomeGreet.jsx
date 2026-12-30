@@ -5,8 +5,8 @@ import { FaDownload } from "react-icons/fa6";
 const HomeGreet = ({ setActive }) => {
   const downloadResume = () => {
     const link = document.createElement("a");
-    link.href = "/myCV.pdf";
-    link.download = "myCV.pdf";
+    link.href = "/Resume.pdf";
+    link.download = "Resume.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -22,16 +22,20 @@ const HomeGreet = ({ setActive }) => {
           <span id="name">Dammar Bhatt</span>
         </h1>
         <div id="web-developer">
-          <span className="terminal-prompt">&gt;</span> Web Developer
+          <span className="terminal-prompt">&gt;</span> Full Stack Web Developer
         </div>
         <p id="my-intro">
-          Hello! I’m Dammar Bhatt, a passionate and creative Web Developer lived
-          in Sudurpashchim, Nepal. I specialize in building modern, responsive,
-          and user-friendly websites,web application using technologies like
-          HTML, CSS, JavaScript, PHP, and React.I love turning ideas into
-          functional digital experiences. Whether it's developing interactive
-          front-end designs or crafting back-end systems, I strive for clean code
-          and efficient performance.
+          Hey, I'm <b>Dammar Bhatt</b>, a passionate Full-Stack Web Developer
+          from Mahendranagar, Sudurpashchim, Nepal. I specialize in building
+          modern, responsive, and user-friendly web applications using React,
+          Next.js, TypeScript, Node.js, Express.js, and MongoDB. I enjoy
+          transforming creative ideas into practical digital solutions by
+          combining clean code, intuitive user interfaces, and reliable backend
+          functionality. Beyond coding, I'm passionate about exploring new
+          technologies, solving real-world problems, and continuously improving
+          my skills. I'm always eager to embrace new challenges, experiment with
+          innovative ideas, and build meaningful digital products that make a
+          difference.
         </p>
       </div>
 

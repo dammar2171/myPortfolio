@@ -7,6 +7,50 @@ import { GiLaptop } from "react-icons/gi";
 
 const timelineData = [
   {
+    heading: "Intern | Full Stack Developer (MERN)",
+    year: "2026",
+    organization: "Code IT",
+    location: "Dharan, Sunsari",
+    description:
+      "Worked as a MERN Stack intern from August to November 2026. Gained practical experience building frontends with React and Next.js, backends with Node.js and Express, and managing data with MongoDB, along with full stack integration, debugging and deployment.",
+    secondHeading: "Key Achievement",
+    keys: {
+      first: "Built Full Stack Development Skills",
+      second: "Practiced Frontend and Backend Integration",
+      third: "Improved Debugging and Teamwork",
+    },
+    thirdHeading: "Tools And Methods",
+    tags: {
+      first: "React & Next.js",
+      second: "Node.js & Express",
+      third: "MongoDB",
+      fourth: "Git & GitHub",
+      fifth: "Vercel / Netlify / Render",
+    },
+  },
+  {
+    heading: "Intern | IT Department",
+    year: "2026",
+    organization: "Bedkot Municipality",
+    location: "Sisaiya, Kanchanpur",
+    description:
+      "Worked as an IT intern from June to September 2026. Managed the biometric e-attendance system, supported the municipal website and e-governance portals, and helped office staff solve hardware, software and network issues.",
+    secondHeading: "Key Achievement",
+    keys: {
+      first: "Managed the E-Attendance System",
+      second: "Supported E-Governance Services",
+      third: "Resolved Day-to-Day IT Issues",
+    },
+    thirdHeading: "Tools And Methods",
+    tags: {
+      first: "Biometric Attendance",
+      second: "Website Management",
+      third: "E-Governance Portals",
+      fourth: "Technical Support",
+      fifth: "Documentation",
+    },
+  },
+  {
     heading: "Educator | Teaching Programming ",
     year: "2025",
     organization: "Araniko Secondary School",
