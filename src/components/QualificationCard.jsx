@@ -1,3 +1,5 @@
+import "../css/ExperiencePage.css";
+
 const qualificationData = [
   {
     heading: "Secondary Education Examination(SEE)",
@@ -21,13 +23,14 @@ const qualificationData = [
     gpa: "Still Running",
   },
 ];
+
 const QualificationCard = () => {
   return (
-    <>
-    <div className="heading-education">Education</div>
+    <section className="education-section">
+      <h2 className="heading-education">Education</h2>
       <div className="cardContainer-qualification">
         {qualificationData.map((item, index) => (
-          <div className="card-qualification" key={index}>
+          <div className="card-qualification surface-card" key={index}>
             <h3>{item.heading}</h3>
             <h5 className="school-name">{item.school}</h5>
             <h5 className="subject">{item.subject}</h5>
@@ -38,7 +41,8 @@ const QualificationCard = () => {
           </div>
         ))}
       </div>
-    </>
+    </section>
   );
 };
+
 export default QualificationCard;

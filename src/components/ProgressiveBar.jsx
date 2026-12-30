@@ -1,64 +1,35 @@
 import "../css/ProgressiveBar.css";
+
+const skills = [
+  { name: "C", level: 85 },
+  { name: "Java", level: 80 },
+  { name: "HTML,CSS", level: 80 },
+  { name: "WordPress", level: 85 },
+  { name: "JavaScript", level: 90 },
+  { name: "PHP", level: 70 },
+  { name: "React JS", level: 95 },
+  { name: "Bootstrap", level: 90 },
+];
+
 const ProgressiveBar = () => {
   return (
     <div className="prograssivebar-container">
-      <div className="progressive-label">
-        <div className="label-label">
-          <h5>C</h5>
-          <span>85%</span>
+      {skills.map((skill) => (
+        <div className="progressive-label" key={skill.name}>
+          <div className="label-label">
+            <h5>{skill.name}</h5>
+            <span>{skill.level}%</span>
+          </div>
+          <div className="skill-track">
+            <div
+              className="progressive-bar"
+              style={{ width: `${skill.level}%` }}
+            ></div>
+          </div>
         </div>
-        <div className="progressive-bar" style={{ width: "85%" }}></div>
-      </div>
-      <div className="progressive-label">
-        <div className="label-label">
-          <h5>Java</h5>
-          <span>80%</span>
-        </div>
-        <div className="progressive-bar" style={{ width: "80%" }}></div>
-      </div>
-      <div className="progressive-label">
-        <div className="label-label">
-          <h5>HTML,CSS</h5>
-          <span>80%</span>
-        </div>
-        <div className="progressive-bar" style={{ width: "80%" }}></div>
-      </div>
-      <div className="progressive-label">
-        <div className="label-label">
-          <h5>WordPress</h5>
-          <span>85%</span>
-        </div>
-        <div className="progressive-bar" style={{ width: "85%" }}></div>
-      </div>
-      <div className="progressive-label">
-        <div className="label-label">
-          <h5>JavaScript</h5>
-          <span>90%</span>
-        </div>
-        <div className="progressive-bar" style={{ width: "90%" }}></div>
-      </div>
-      <div className="progressive-label">
-        <div className="label-label">
-          <h5>PHP</h5>
-          <span>70%</span>
-        </div>
-        <div className="progressive-bar" style={{ width: "70%" }}></div>
-      </div>
-      <div className="progressive-label">
-        <div className="label-label">
-          <h5>React JS</h5>
-          <span>95%</span>
-        </div>
-        <div className="progressive-bar" style={{ width: "95%" }}></div>
-      </div>
-      <div className="progressive-label">
-        <div className="label-label">
-          <h5>Bootstrap</h5>
-          <span>90%</span>
-        </div>
-        <div className="progressive-bar" style={{ width: "90%" }}></div>
-      </div>
+      ))}
     </div>
   );
 };
+
 export default ProgressiveBar;

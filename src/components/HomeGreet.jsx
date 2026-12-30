@@ -1,6 +1,7 @@
 import "../css/HomeGreet.css";
-import { FaRegSmileBeam, FaLongArrowAltRight, FaPlay } from "react-icons/fa";
+import { FaLongArrowAltRight, FaPlay } from "react-icons/fa";
 import { FaDownload } from "react-icons/fa6";
+
 const HomeGreet = ({ setActive }) => {
   const downloadResume = () => {
     const link = document.createElement("a");
@@ -10,48 +11,65 @@ const HomeGreet = ({ setActive }) => {
     link.click();
     document.body.removeChild(link);
   };
+
   return (
-    <div className="main-div">
-      <div className="shape circle"></div>
-      <div className="shape square"></div>
-      <div className="shape rectangle"></div>
-      <div className="home-greet">
-        <FaRegSmileBeam />
-        Welcome to my portfolio
+    <section className="home-greet-page">
+      <div className="section-label">Welcome to my portfolio</div>
+
+      <div className="hero">
+        <p className="hero-eyebrow">Hii, I'm</p>
+        <h1 className="home-intro">
+          <span id="name">Dammar Bhatt</span>
+        </h1>
+        <div id="web-developer">
+          <span className="terminal-prompt">&gt;</span> Web Developer
+        </div>
+        <p id="my-intro">
+          Hello! I’m Dammar Bhatt, a passionate and creative Web Developer lived
+          in Sudurpashchim, Nepal. I specialize in building modern, responsive,
+          and user-friendly websites,web application using technologies like
+          HTML, CSS, JavaScript, PHP, and React.I love turning ideas into
+          functional digital experiences. Whether it's developing interactive
+          front-end designs or crafting back-end systems, I strive for clean code
+          and efficient performance.
+        </p>
       </div>
-      <div className="home-intro">
-        Hii, I'm <span id="name">Dammar Bhatt</span>
-      </div>
-      <div id="web-developer">Web Developer</div>
-      <br />
-      <p id="my-intro">
-        Hello! I’m Dammar Bhatt, a passionate and creative Web Developer lived
-        in Sudurpashchim, Nepal. I specialize <br />
-        in building modern, responsive, and user-friendly websites,web
-        application using technologies like HTML, CSS, JavaScript, PHP, and
-        React.I love turning ideas into functional digital experiences. Whether
-        it's developing interactive front-end designs or crafting back-end
-        systems, I strive for clean code and efficient performance.
-      </p>
+
       <div className="home-btn-group">
-        <button id="view-work-btn" onClick={() => setActive("project")}>
+        <button
+          type="button"
+          id="view-work-btn"
+          className="ui-btn ui-btn-primary"
+          onClick={() => setActive("project")}
+        >
           View my work
           <FaLongArrowAltRight />
         </button>
-        <button id="download-resume-btn" onClick={downloadResume}>
+        <button
+          type="button"
+          id="download-resume-btn"
+          className="ui-btn ui-btn-outline"
+          onClick={downloadResume}
+        >
           <FaDownload />
           Download my resume
         </button>
-        <button id="lets-talk-btn" onClick={() => setActive("contact")}>
+        <button
+          type="button"
+          id="lets-talk-btn"
+          className="ui-btn ui-btn-ghost"
+          onClick={() => setActive("contact")}
+        >
           <FaPlay />
           Let's Talk
         </button>
       </div>
-      <br />
+
       <h5 id="home-quote">
         "Creativity is intelligence having fun." — Albert Einstein
       </h5>
-    </div>
+    </section>
   );
 };
+
 export default HomeGreet;

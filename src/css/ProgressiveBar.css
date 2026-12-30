@@ -1,41 +1,42 @@
-.prograssivebar-container{
+.prograssivebar-container {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columns */
-  gap: 20px; /* space between boxes */
-  max-width: 90%; /* optional, for layout control */
- margin-left: 50px;
- margin-top: 20px;
-  padding: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-5) var(--spacing-8);
 }
-.progressive-bar{
-  background-color: #2d06dc58;
-  padding: 3px;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-.label-label{
+
+.label-label {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: var(--spacing-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
 }
-/* Base styles remain unchanged */
 
-/* Mobile & Tablet */
+.label-label span {
+  color: var(--color-primary);
+}
+
+.skill-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-progress-track);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.progressive-bar {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  transition: width var(--transition-default);
+}
+
 @media (max-width: 768px) {
   .prograssivebar-container {
-    grid-template-columns: 1fr; /* single column */
-    max-width: 95%;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 10px;
-    gap: 10px;
-  }
-
-  .progressive-bar {
-    padding: 6px; /* a bit more height for mobile */
-  }
-
-  .label-label {
-    font-size: 10px; /* slightly smaller text on mobile */
+    grid-template-columns: 1fr;
+    gap: var(--spacing-4);
   }
 }

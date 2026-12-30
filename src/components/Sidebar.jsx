@@ -1,23 +1,24 @@
 import { FaLinkedin, FaGithub, FaInstagram, FaFacebook } from "react-icons/fa";
 import { AiFillHome } from "react-icons/ai";
-import { MdOutlineDarkMode } from "react-icons/md";
+import { MdOutlineDarkMode, MdOutlineLightMode } from "react-icons/md";
 import { FaUserAlt, FaFolderOpen } from "react-icons/fa";
 import { IoBagAdd, IoSettings } from "react-icons/io5";
 import { MdEmail } from "react-icons/md";
 import "../css/Sidebar.css";
 import profile from "../assets/profile-img.jpg";
+import { useTheme } from "../theme/theme.js";
 
 const Sidebar = ({
   active,
   setActive,
-  darkMode,
-  setDarkMode,
   isSidebarOpen,
   setIsSidebarOpen,
 }) => {
+  const { theme, toggleTheme } = useTheme();
+
   const handleActive = (buttonName) => {
     setActive(buttonName);
-    setIsSidebarOpen(false); // close sidebar on mobile after click
+    setIsSidebarOpen(false);
   };
 
   const buttons = [
@@ -30,28 +31,35 @@ const Sidebar = ({
   ];
 
   return (
-    <div className={`sidebar ${isSidebarOpen ? "open" : ""}`}>
+    <aside
+      className={`sidebar ${isSidebarOpen ? "open" : ""}`}
+      aria-label="Sidebar"
+    >
       <div className="profile">
-        <img src={profile} alt="Profile" className="profile-img" />
+        <img src={profile} alt="Dammar Bhatt" className="profile-img" />
+        <div className="profile-terminal">~/dammar $ whoami</div>
         <h2>Dammar_Bhatt</h2>
         <p>(Web Developer)</p>
+        <div className="status-line">
+          <span className="status-dot" aria-hidden="true" />
+          <span>available for work</span>
+        </div>
         <div className="line"></div>
       </div>
 
-      <nav className="menu">
+      <nav className="menu" aria-label="Main navigation">
         {buttons.map((btn) => (
           <button
             key={btn.name}
+            type="button"
             className={`sidebar_btn ${active === btn.name ? "active" : ""}`}
             onClick={() => handleActive(btn.name)}
+            aria-current={active === btn.name ? "page" : undefined}
           >
-            <span
-              className="icon"
-              style={{ color: active === btn.name ? "#000" : "#fff" }}
-            >
+            <span className="sidebar-icon" aria-hidden="true">
               {btn.icon}
             </span>
-            {btn.label}
+            <span>{btn.label}</span>
           </button>
         ))}
         <div className="line1"></div>
@@ -62,6 +70,7 @@ const Sidebar = ({
           href="https://www.linkedin.com/in/dammar-bhatt-0a41aa302/"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="LinkedIn"
         >
           <FaLinkedin />
         </a>
@@ -69,6 +78,7 @@ const Sidebar = ({
           href="https://github.com/dammar2171"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="GitHub"
         >
           <FaGithub />
         </a>
@@ -76,6 +86,7 @@ const Sidebar = ({
           href="https://www.instagram.com/dammar.bhatt/"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Instagram"
         >
           <FaInstagram />
         </a>
@@ -83,19 +94,22 @@ const Sidebar = ({
           href="https://www.facebook.com/dammar.bhatt.146"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Facebook"
         >
           <FaFacebook />
         </a>
       </div>
 
       <button
+        type="button"
         className="sidebar_btn_mode"
-        onClick={() => setDarkMode(!darkMode)}
+        onClick={toggleTheme}
+        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       >
-        <MdOutlineDarkMode className="icon" />
-        {darkMode ? "Light Mode" : "Dark Mode"}
+        {theme === "dark" ? <MdOutlineLightMode /> : <MdOutlineDarkMode />}
+        <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
       </button>
-    </div>
+    </aside>
   );
 };
 

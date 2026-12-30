@@ -1,7 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-import "bootstrap/dist/css/bootstrap.min.css";
 import Sidebar from "./components/Sidebar";
 import HomeGreet from "./components/HomeGreet";
 import AboutPage from "./components/AboutPage";
@@ -12,59 +10,70 @@ import ServicePage from "./components/ServicePage";
 
 function App() {
   const [active, setActive] = useState("home");
-  const [darkMode, setDarkMode] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768) setIsSidebarOpen(false);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const renderPage = () => {
+    switch (active) {
+      case "home":
+        return <HomeGreet setActive={setActive} />;
+      case "about":
+        return <AboutPage active={active} />;
+      case "project":
+        return <ProjectPage setActive={setActive} />;
+      case "experience":
+        return <ExperiencePage />;
+      case "services":
+        return <ServicePage setActive={setActive} />;
+      case "contact":
+        return <ContactPage />;
+      default:
+        return null;
+    }
+  };
+
   return (
-    <>
-      <div className={darkMode ? "dark-theme" : "light-theme"}>
-       
-        <button
-          className="menu-toggle"
-          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-        >
-          ☰
-        </button>
-        {isSidebarOpen && window.innerWidth <= 768 && (
-          <div
-            className="overlay"
-            onClick={() => setIsSidebarOpen(false)}
-          ></div>
-        )}
+    <div className="app-shell">
+      <button
+        type="button"
+        className="menu-toggle"
+        onClick={() => setIsSidebarOpen((open) => !open)}
+        aria-label={isSidebarOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={isSidebarOpen}
+      >
+        ☰
+      </button>
 
-        <div className="d-flex">
-          <Sidebar
-            active={active}
-            setActive={setActive}
-            darkMode={darkMode}
-            setDarkMode={setDarkMode}
-            isSidebarOpen={isSidebarOpen}
-            setIsSidebarOpen={setIsSidebarOpen}
-            className={`sidebar ${isSidebarOpen ? "open" : ""}`}
-          />
+      {isSidebarOpen && (
+        <div
+          className="overlay"
+          onClick={() => setIsSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
-          <div
-            className={`p-5 custom-main-content ${
-              isSidebarOpen && window.innerWidth <= 768 ? "hide-content" : ""
-            }`}
-          >
-            {active === "home" ? (
-              <HomeGreet setActive={setActive} />
-            ) : active === "about" ? (
-              <AboutPage active={active} />
-            ) : active === "project" ? (
-              <ProjectPage setActive={setActive} />
-            ) : active === "experience" ? (
-              <ExperiencePage />
-            ) : active === "services" ? (
-              <ServicePage setActive={setActive} />
-            ) : active === "contact" ? (
-              <ContactPage />
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </>
+      <Sidebar
+        active={active}
+        setActive={setActive}
+        isSidebarOpen={isSidebarOpen}
+        setIsSidebarOpen={setIsSidebarOpen}
+      />
+
+      <main
+        className={`custom-main-content ${
+          isSidebarOpen ? "hide-content" : ""
+        }`}
+      >
+        <div className="content-inner">{renderPage()}</div>
+      </main>
+    </div>
   );
 }
 

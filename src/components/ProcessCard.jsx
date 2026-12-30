@@ -1,4 +1,5 @@
 import "../css/ServicePage.css";
+
 const processData = [
   {
     number: "1",
@@ -31,21 +32,21 @@ const processData = [
     desc: "Your project goes live with full support and documentation.",
   },
 ];
+
 const ProcessCard = () => {
   return (
-    <>
-      <div className="process-card-container">
-        {processData.map((item, index) => (
-          <div className="process-card" key={index}>
-            <div className="cirle-process">
-              <h1 id="process-number">{item.number}</h1>
-            </div>
-            <h3 id="process-card-heading">{item.heading}</h3>
-            <p id="process-card-para">{item.desc}</p>
+    <div className="process-card-container">
+      {processData.map((item, index) => (
+        <article className="process-card surface-card" key={index}>
+          <div className="cirle-process">
+            <span className="process-number">{item.number}</span>
           </div>
-        ))}
-      </div>
-    </>
+          <h3 className="process-card-heading">{item.heading}</h3>
+          <p className="process-card-para">{item.desc}</p>
+        </article>
+      ))}
+    </div>
   );
 };
+
 export default ProcessCard;

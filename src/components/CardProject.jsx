@@ -3,72 +3,78 @@ import project1 from "../assets/project1.png";
 import project11 from "../assets/project11.png";
 import project2 from "../assets/project2.png";
 import project22 from "../assets/proect22.png";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+
+const projects = [
+  {
+    title: "Service Website",
+    description:
+      "A modern, responsive service website built with WordPress.",
+    images: [
+      { src: project1, alt: "Service Website preview 1" },
+      { src: project11, alt: "Service Website preview 2" },
+    ],
+    technology: ["WordPress", "Responsive", "SEO", "Elementor"],
+    liveUrl: "https://craftersea.com/",
+  },
+  {
+    title: "Resturant Website",
+    description:
+      "A modern, responsive resturant website built with WordPress.",
+    images: [
+      { src: project2, alt: "Resturant Website preview 1" },
+      { src: project22, alt: "Resturant Website preview 2" },
+    ],
+    technology: ["WordPress", "Responsive", "SEO", "Elementor"],
+    liveUrl: "https://olamexican.com.au/",
+  },
+];
 
 const CardProject = () => {
   return (
-    <>
-      <div className="main-card-project">
-        <h2 className="featured-title">🌟 Featured Work</h2>
-        <div className="card-project">
+    <div className="main-card-project">
+      <h2 className="featured-title">Featured Work</h2>
+      {projects.map((project, index) => (
+        <article className="card-project surface-card" key={project.title}>
           <div className="top-image">
-            <img src={project1} alt="project1" />
-            <img src={project11} alt="project11" />
+            {project.images.map((image) => (
+              <img src={image.src} alt={image.alt} key={image.alt} />
+            ))}
           </div>
-          <h3 className="project-title">Service Website</h3>
-          <p className="project-desc">
-            A modern, responsive service website built with WordPress.
-          </p>
-          <div className="technology">
-            <span>WordPress</span>
-            <span>Responsive</span>
-            <span>SEO</span>
-            <span>Elementor</span>
+          <div className="project-body">
+            <h3 className="project-title">
+              <span className="project-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {project.title}
+            </h3>
+            <p className="project-desc">{project.description}</p>
+            <div className="technology">
+              {project.technology.map((tech) => (
+                <span className="tag" key={tech}>
+                  {tech}
+                </span>
+              ))}
+            </div>
+            <div className="btn-group-project">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-btn live-demo"
+              >
+                <FaExternalLinkAlt />
+                Live Demo
+              </a>
+              <a href="#" className="project-btn github">
+                <FaGithub />
+                GitHub
+              </a>
+            </div>
           </div>
-          <div className="btn-group-project">
-            <a
-              href="https://craftersea.com/"
-              target="_blank"
-              className="btn live-demo"
-            >
-              🚀 Live Demo
-            </a>
-            <a href="#" className="btn github">
-              📁 GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className="main-card-project">
-        <div className="card-project">
-          <div className="top-image">
-            <img src={project2} alt="project2" />
-            <img src={project22} alt="project22" />
-          </div>
-          <h3 className="project-title">Resturant Website</h3>
-          <p className="project-desc">
-            A modern, responsive resturant website built with WordPress.
-          </p>
-          <div className="technology">
-            <span>WordPress</span>
-            <span>Responsive</span>
-            <span>SEO</span>
-            <span>Elementor</span>
-          </div>
-          <div className="btn-group-project">
-            <a
-              href="https://olamexican.com.au/"
-              target="_blank"
-              className="btn live-demo"
-            >
-              🚀 Live Demo
-            </a>
-            <a href="#" className="btn github">
-              📁 GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-    </>
+        </article>
+      ))}
+    </div>
   );
 };
 

@@ -1,7 +1,8 @@
 import "../css/ServicePage.css";
 import { MdMiscellaneousServices } from "react-icons/md";
-import { FaLongArrowAltRight } from "react-icons/fa";
+import { FaCheck, FaLongArrowAltRight } from "react-icons/fa";
 import ProcessCard from "./ProcessCard";
+
 const services = [
   {
     title: "Website Development",
@@ -73,52 +74,69 @@ const services = [
 
 const ServicePage = ({ setActive }) => {
   return (
-    <>
-      <div className="about-top">
-        <MdMiscellaneousServices />
-        Services
-      </div>
-      <div className="about-heading">What Can I Do For You</div>
-      <p id="my-intro-about">
-        From concept to deployment, I offer comprehensive web development
-        services to bring your ideas to life.
-      </p>
-      <div className="services-section">
+    <div className="service-page">
+      <header className="page-header">
+        <div className="section-label">
+          <MdMiscellaneousServices aria-hidden="true" />
+          Services
+        </div>
+        <h1 className="section-heading">What Can I Do For You</h1>
+        <p className="section-intro">
+          From concept to deployment, I offer comprehensive web development
+          services to bring your ideas to life.
+        </p>
+      </header>
+
+      <section className="services-section">
         <div className="services-grid">
           {services.map((service, index) => (
-            <div className="service-card" key={index}>
+            <article className="service-card surface-card" key={index}>
               <h2>{service.title}</h2>
               <p className="service-desc">{service.description}</p>
               <ul className="features-list">
                 {service.features.map((feature, idx) => (
-                  <li key={idx}>✔ {feature}</li>
+                  <li key={idx}>
+                    <FaCheck aria-hidden="true" />
+                    {feature}
+                  </li>
                 ))}
               </ul>
-
               <button
-                className="get-started-btn"
+                type="button"
+                className="get-started-btn ui-btn ui-btn-primary"
                 onClick={() => setActive("contact")}
               >
-                Get Started ➜
+                Get Started
+                <FaLongArrowAltRight />
               </button>
-            </div>
+            </article>
           ))}
         </div>
-      </div>
-      <h1 id="my-process-heading">My Process</h1>
-      <ProcessCard />
-      <div className="service-contact-container">
-        <h1 id="service-contact-heading">Ready to start your project?</h1>
+      </section>
+
+      <section className="page-section">
+        <h2 className="subsection-heading">My Process</h2>
+        <ProcessCard />
+      </section>
+
+      <div className="service-contact-container surface-card">
+        <h2 id="service-contact-heading">Ready to start your project?</h2>
         <p id="service-contact-para">
           Let's discuss your requirement and create something amazing together.
           I'm here to help bring your vision to life.
         </p>
-        <button id="service-contact-btn" onClick={() => setActive("contact")}>
+        <button
+          type="button"
+          id="service-contact-btn"
+          className="ui-btn ui-btn-primary"
+          onClick={() => setActive("contact")}
+        >
           Start a Conversation
           <FaLongArrowAltRight />
         </button>
       </div>
-    </>
+    </div>
   );
 };
+
 export default ServicePage;

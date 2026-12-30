@@ -4,6 +4,7 @@ import { MdDateRange } from "react-icons/md";
 import { GrOrganization } from "react-icons/gr";
 import { FaUser } from "react-icons/fa";
 import { GiLaptop } from "react-icons/gi";
+
 const timelineData = [
   {
     heading: "Educator | Teaching Programming ",
@@ -50,56 +51,53 @@ const timelineData = [
     },
   },
 ];
+
 const ExperienceCard = () => {
   return (
-    <>
-      <div className="main-card-experience">
-        {timelineData.map((item, index) => (
-          <div className="card-experience" key={index}>
-            <h3 className="experience-title">{item.heading}</h3>
-            <div className="addresses">
-              <span>
-                <MdDateRange />
-                {item.year}
-              </span>
-              <br />
-              <span>
-                <GrOrganization />
-                {item.organization}
-              </span>
-              <br />
-              <span>
-                <FaLocationDot />
-                {item.location}
-              </span>
-            </div>
-            <div className="line-experience"></div>
-            <p className="experience-desc">{item.description}</p>
-            <h4 className="experience-key">
-              {" "}
-              <FaUser />
-              {item.secondHeading}
-            </h4>
-            <ul className="experience-ul">
-              <li>{item.keys.first}</li>
-              <li>{item.keys.second}</li>
-              <li>{item.keys.third}</li>
-            </ul>
-            <h4 className="experience-key">
-              <GiLaptop />
-              {item.thirdHeading}
-            </h4>
-            <div className="technology-experience">
-              <span className="experience-span">{item.tags.first}</span>
-              <span className="experience-span">{item.tags.second}</span>
-              <span className="experience-span">{item.tags.third}</span>
-              <span className="experience-span">{item.tags.fourth}</span>
-              <span className="experience-span">{item.tags.fifth}</span>
-            </div>
+    <div className="main-card-experience">
+      {timelineData.map((item, index) => (
+        <article className="card-experience surface-card" key={index}>
+          <h3 className="experience-title">{item.heading}</h3>
+          <div className="addresses">
+            <span>
+              <MdDateRange aria-hidden="true" />
+              {item.year}
+            </span>
+            <span>
+              <GrOrganization aria-hidden="true" />
+              {item.organization}
+            </span>
+            <span>
+              <FaLocationDot aria-hidden="true" />
+              {item.location}
+            </span>
           </div>
-        ))}
-      </div>
-    </>
+          <div className="line-experience"></div>
+          <p className="experience-desc">{item.description}</p>
+          <h4 className="experience-key">
+            <FaUser aria-hidden="true" />
+            {item.secondHeading}
+          </h4>
+          <ul className="experience-ul">
+            <li>{item.keys.first}</li>
+            <li>{item.keys.second}</li>
+            <li>{item.keys.third}</li>
+          </ul>
+          <h4 className="experience-key">
+            <GiLaptop aria-hidden="true" />
+            {item.thirdHeading}
+          </h4>
+          <div className="technology-experience">
+            <span className="tag">{item.tags.first}</span>
+            <span className="tag">{item.tags.second}</span>
+            <span className="tag">{item.tags.third}</span>
+            <span className="tag">{item.tags.fourth}</span>
+            <span className="tag">{item.tags.fifth}</span>
+          </div>
+        </article>
+      ))}
+    </div>
   );
 };
+
 export default ExperienceCard;

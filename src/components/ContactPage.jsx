@@ -33,15 +33,18 @@ const ContactPage = () => {
   };
 
   return (
-    <>
-      <div className="about-top">
-        <MdContactMail /> About Me
-      </div>
-      <div className="about-heading">Let's Work Together</div>
-      <p id="my-intro-about">
-        Have a project in mind? I'd love to hear about it. Send me a message and
-        let's create something amazing together.
-      </p>
+    <div className="contact-page">
+      <header className="page-header">
+        <div className="section-label">
+          <MdContactMail aria-hidden="true" />
+          Contact Me
+        </div>
+        <h1 className="section-heading">Let's Work Together</h1>
+        <p className="section-intro">
+          Have a project in mind? I'd love to hear about it. Send me a message
+          and let's create something amazing together.
+        </p>
+      </header>
 
       <div className="contact-container">
         <div className="contact-content">
@@ -52,9 +55,9 @@ const ContactPage = () => {
               amazing people.
             </p>
 
-            <div className="info-box">
+            <div className="info-box surface-card">
               <h4>
-                <MdEmail /> Email
+                <MdEmail aria-hidden="true" /> Email
               </h4>
               <p>Send me an email anytime</p>
               <a href="mailto:dammarbhatt111@gmail.com">
@@ -62,31 +65,34 @@ const ContactPage = () => {
               </a>
             </div>
 
-            <div className="info-box">
+            <div className="info-box surface-card">
               <h4>
-                <FaPhoneSquareAlt /> Phone
+                <FaPhoneSquareAlt aria-hidden="true" /> Phone
               </h4>
               <p>Sun-Fri from 9am to 6pm</p>
               <a href="tel:+9779805752792">+977 9805752792</a>
             </div>
 
-            <div className="info-box">
+            <div className="info-box surface-card">
               <h4>
-                <FaLocationDot /> Location
+                <FaLocationDot aria-hidden="true" /> Location
               </h4>
               <p>Available for remote work</p>
               <a href="#">Bekot-03 Kanchanpur, Nepal</a>
             </div>
 
             <div className="availability">
-              <p>✅ Available for new projects</p>
+              <p>
+                <span className="status-dot" aria-hidden="true" />
+                Available for new projects
+              </p>
               <small>Currently booking for college website</small>
             </div>
           </div>
 
-          <div className="right-form">
+          <div className="right-form surface-card">
             <h3>
-              <IoIosSend /> Send me a message
+              <IoIosSend aria-hidden="true" /> Send me a message
             </h3>
             <p>
               Fill out the form below and I’ll get back to you within 24 hours.
@@ -115,14 +121,15 @@ const ContactPage = () => {
                   required
                 />
               </div>
-              <button type="submit">
-                Send Message <IoIosSend />
+              <button type="submit" className="ui-btn ui-btn-primary">
+                Send Message
+                <IoIosSend aria-hidden="true" />
               </button>
             </form>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

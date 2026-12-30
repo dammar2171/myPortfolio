@@ -1,67 +1,87 @@
-.custom-main-content {
-  transition: margin-left 0.3s ease, opacity 0.3s ease;
+.app-shell {
+  display: flex;
   min-height: 100vh;
-  overflow-y: auto;
+  background-color: var(--color-background);
+  background-image: linear-gradient(
+      var(--color-grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
+.custom-main-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  padding: var(--spacing-10) var(--spacing-10) var(--spacing-16);
+  transition: opacity var(--transition-default);
+}
 
-@media (min-width: 769px) {
+.content-inner {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.overlay {
+  display: none;
+}
+
+@media (max-width: 1024px) {
   .custom-main-content {
-    margin-left: 260px;
+    padding: var(--spacing-8) var(--spacing-6) var(--spacing-12);
   }
 }
-
 
 @media (max-width: 768px) {
   .custom-main-content {
-    margin-left: 0; 
-    padding: 15px;  
+    margin-left: 0;
+    padding: var(--spacing-12) var(--spacing-4) var(--spacing-10);
   }
 
-  .hide-content {
+  .custom-main-content.hide-content {
     opacity: 0;
     pointer-events: none;
   }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: var(--spacing-4);
+    left: var(--spacing-4);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: var(--z-menu-toggle);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: var(--color-overlay);
+    z-index: var(--z-overlay);
+  }
 }
 
-/* Dark and light mode toggle */
-.light-theme {
-  background: #f8f9fa;
-  color: #212529;
-  transition: background 0.3s, color 0.3s;
-}
-
-.dark-theme {
-  background: #121212;
-  color: #ffffff;
-  transition: background 0.3s, color 0.3s;
-}
-
-/* Sidebar base */
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: -260px; /* hidden by default */
-  width: 260px;
-  height: 100vh;
-  background-color: #222;
-  transition: left 0.3s ease;
-  z-index: 1000;
-  overflow-y: auto;
-}
-
-/* When open */
-.sidebar.open {
-  left: 0;
-}
-
-/* Overlay for mobile when sidebar is open */
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 999;
+@media (max-width: 480px) {
+  .custom-main-content {
+    padding: var(--spacing-12) var(--spacing-3) var(--spacing-8);
+  }
 }
