@@ -14,10 +14,10 @@ const ContactPage = () => {
 
     emailjs
       .sendForm(
-        "service_vcvw81o",
-        "template_axiruab",
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        "UMqwTLLl13mOUU8IQ",
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       .then(
         (result) => {
